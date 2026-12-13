@@ -1,0 +1,325 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html, body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Base Body Style - Mobile First */
+body {
+	width: 100%;
+	max-width: 980px;
+	margin: 0 auto;
+	border: 1px solid steelblue;
+	box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+	background-color: #ffffff;
+}
+
+a {
+    font-weight: bold;
+}
+
+/* Header Styles */
+header {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	column-gap: 15px;
+	padding: 20px;
+	background: linear-gradient(to bottom, white, lightsteelblue);
+	border-bottom: 2px solid steelblue;
+}
+
+header img {
+    height: 60px;
+    width: auto;
+}
+
+header h1 {
+    font-size: 2.2em;
+    color: steelblue;
+    font-style: italic;
+    margin-bottom: 5px;
+}
+
+header h2 {
+    font-size: 1.3em;
+    margin-top: 0;
+}
+
+/* Navigation Base - Mobile First Dropdown */
+#topMenu {
+	background-color: steelblue;
+	position: relative;
+}
+
+#topMenu input[type="checkbox"] {
+	display: none;
+}
+
+.menu-btn {
+	display: block;
+	padding: 0.75em 1em;
+	color: white;
+	font-size: 1.2em;
+	cursor: pointer;
+	text-align: left;
+}
+
+.menu {
+	list-style-type: none;
+	display: none; /* Hidden by default on mobile */
+	background-color: steelblue;
+	width: 100%;
+}
+
+/* Display menu when checkbox is checked */
+#topMenu input[type="checkbox"]:checked ~ .menu {
+	display: grid; /* one column of menu items */
+}
+
+/* Toggle menu button symbol */
+#topMenu input[type="checkbox"]:checked ~ .menu-btn::before {
+	content: "\2715"; /* Close (✕) symbol */
+}
+
+#topMenu input[type="checkbox"]:not(:checked) ~ .menu-btn::before {
+	content: "\2630"; /* Hamburger (☰) symbol */
+}
+
+.menu a {
+	color: white;
+	text-decoration: none;
+	display: block;
+	padding: 0.75em 1em;
+	border-radius: 5px;
+}
+
+.menu a:focus {
+	border: 2px solid white;
+}
+
+/* Submenu layout */
+.menu li:has(.subMenu) {
+	position: relative;
+}
+
+.menu li:has(.subMenu):hover > .subMenu {
+	display: block;
+}
+
+.subMenu {
+	position: absolute;
+	display: none;
+	left: 100%;
+	top: 0;
+	background-color: steelblue;
+	color: white;
+	list-style-type: none;
+	z-index: 1000;
+	width: 12em;
+}
+
+.subMenu a {
+	padding: 0.5em 1em;
+}
+
+/* Main Content Base - Stacks section and aside vertically */
+main {
+	display: grid;
+	grid-template-columns: 1fr;
+	padding: 20px;
+	gap: 20px;
+}
+
+section h2 {
+	font-size: 1.5em;
+	margin-top: 15px;
+	margin-bottom: 10px;
+}
+
+section h3 {
+	color: maroon;
+	font-size: 1.1em;
+	margin-top: 15px;
+	margin-bottom: 5px;
+}
+
+section p {
+	line-height: 1.4;
+	margin-bottom: 10px;
+}
+
+section blockquote {
+	margin-left: 40px;
+	line-height: 1.4;
+	margin-bottom: 10px;
+}
+
+section a:link,
+section a:visited {
+    color: maroon;
+}
+
+section a:hover,
+section a:focus {
+    color: steelblue;
+}
+
+/* Sidebar Base - Fills the single column under the section on small screens */
+.sidebarA {
+	border: 2px solid steelblue;
+	border-radius: 15px;
+	padding: 20px;
+	margin-bottom: 10px;
+}
+
+.sidebarA h2 {
+    color: maroon;
+    font-size: 1.3em;
+    margin-bottom: 12px;
+}
+
+.sidebarA ul {
+    line-height: 1.6;
+    padding-left: 20px;
+    list-style: none;
+}
+
+.sidebarA a:link,
+.sidebarA a:visited {
+    color: steelblue;
+}
+
+.sidebarA a:hover,
+.sidebarA a:focus {
+    color: maroon;
+}
+
+@keyframes spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+.sidebarA li:hover img {
+	animation: spin 1s linear;
+}
+
+/* Footer Style */
+footer {
+    text-align: center;
+    font-size: 0.85em;
+    background-color: steelblue;
+    color: white;
+    padding: 12px 0;
+}
+
+/* Media Query 1: Larger navigation container (horizontal menu) */
+@media (min-width: 600px) {
+	.menu-btn {
+		display: none;
+	}
+
+	.menu {
+		display: grid !important;
+		grid-auto-flow: column; /* one column per menu item */
+		justify-content: space-around;
+		height: auto;
+	}
+
+	.subMenu {
+		top: 100%;
+		left: 0;
+	}
+
+	.menu small.arrow::before {
+		content: "\25BC"; /* Down triangle */
+	}
+	
+	.menu small.arrow {
+		font-size: 0;
+	}
+
+	.menu small.arrow::before {
+		font-size: initial;
+	}
+}
+
+/* Media Query 2: Large screens (sidebar to the right of section) */
+@media (min-width: 768px) {
+	main {
+		grid-template-columns: 1.6fr 1fr; /* section on the left, sidebar on the right */
+		align-items: start;
+	}
+}
+
+
+@media (prefers-color-scheme: dark) {
+	html {
+		color-scheme: dark;
+	}
+
+	body {
+		background-color: black;
+		color: white;
+		box-shadow: 0 0 10px rgba(70, 130, 180, 0.6);
+	}
+
+	header {
+		background: linear-gradient(to bottom, lightsteelblue, #ib4a72);
+		border-bottom: 2px solid lightsteelblue;
+	}
+
+	header h1 {
+		color: lightsteelblue;
+	}
+
+	header h2 {
+		color: white;
+	}
+
+	#topMenu,
+	.menu,
+	.subMenu {
+		background: #1b4a72;
+	}
+
+	section h3 {
+		color: lightsalmon;
+	}
+
+	section a:link,
+	section a:visited {
+		color: lightsalmon;
+	}
+
+	section a:hover,
+	section a:focus {
+		color: lightsteelblue;
+	}
+
+	.sidebarA h2 {
+		color: lightsalmon;
+	}
+
+	.sidebarA a:link,
+	.sidebarA a:visited {
+		color: steelblue;
+	}
+
+	.sidebarA a:hover,
+	.sidebarA a:focus {
+		color: salmon;
+	}
+
+	.sidebarA li img {
+		filter: invert(1);
+	}
+
+	footer {
+		background-color: #1b4a72;
+	}
+}
